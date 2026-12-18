@@ -1,18 +1,57 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Try a House · Parishes</title>
-<style>
-*{box-sizing:border-box}body{margin:0;color:#1c4032;background:#fff8e9;font:17px/1.5 Georgia,serif}header,main,footer{width:min(92%,1060px);margin:auto}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:14px}header{padding:18px 0}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}header a{font-size:27px;letter-spacing:-1px}small,label{font:bold 11px/1.4 Arial;letter-spacing:1.5px;text-transform:uppercase;color:#90491e}button,input{font:inherit;color:inherit;border:1px solid #bdab88;border-radius:24px;background:transparent;padding:11px 20px;cursor:pointer}button:hover{background:#f7e5c5}button:disabled{opacity:.6;cursor:wait}.primary{background:#173d30;color:#fff8e9;border-color:#173d30}.primary:hover{background:#335941}.banner{background:linear-gradient(90deg,#ffedcd 15%,#ffedcdee 36%,transparent 78%),url(family.png) right 53%/70% auto no-repeat #ffedcd;border-radius:16px;padding:42px 5%}h1,h2,p{margin:0;font-weight:400}h1{letter-spacing:-2px;font-size:clamp(42px,6vw,72px);line-height:1.15;margin:6px 0 12px}.banner p{max-width:50%}.grid{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;margin:24px 0}article,aside{padding:30px;border-radius:16px;background:#fffcf5;border:1px solid #decfae}aside{background:#193e30;color:#fff8e9}aside small{color:#f6c279}aside .row{padding:14px 0;border-bottom:1px solid #ffffff42;flex-wrap:wrap}aside b{font-size:21px;font-weight:400}h2{font-size:32px;line-height:1.2;margin:10px 0}p{margin:10px 0 18px}ol{padding-left:21px;font-size:15px}aside h2{font-size:23px;margin-top:26px}input{display:block;border-radius:8px;width:100%;margin:6px 0 14px;background:white;cursor:text}.buttons{display:flex;gap:10px;flex-wrap:wrap}#status{color:#94401e;font-size:16px;margin-bottom:0}footer{border-top:1px solid #cebda2;padding:18px 0;font-size:15px}details{margin:10px 0 24px}summary{cursor:pointer}code{overflow-wrap:anywhere;font-size:13px}li{margin-bottom:5px}
-@media(max-width:730px){.grid{grid-template-columns:1fr;gap:14px;margin:14px 0}.banner{padding:24px 6% 49vw;background:linear-gradient(#ffedcd 35%,transparent 63%),url(family.png) right bottom/106% auto no-repeat #ffedcd}.banner p{max-width:none}article,aside{padding:22px}header button{padding:8px 14px;font-size:15px}}
-</style></head>
-<body><header><a href="./">‹ Parishes</a><button id="reset">Start over</button></header>
-<main><div class="banner"><small>Local Ethereum · v0.1</small><h1>Try a House</h1><p>Play both spouses in a sample wedding. The contracts run in this tab with test ETH. No wallet needed. Reloading clears the House.</p></div>
-<div class="grid"><article><small id="step">Setting the table</small><h2 id="title">Preparing your House…</h2><p id="body"></p><div id="controls"></div><p role="status" id="status"></p></article>
-<aside><small>Household ledger · Test ETH</small>
-<div class="row">House treasury <b id="house">0</b></div>
-<div class="row">Parish fees <b id="fees">0</b></div>
-<div class="row">Given to a neighbour <b id="given">0</b></div>
-<h2>Activity</h2><ol id="log" reversed><li>Waiting for the sample wedding.</li></ol></aside></div>
-<details><summary>What runs in this tab?</summary><p>A local Ethereum virtual machine runs the compiled v0.1 contracts. You act for fictional accounts without real signatures or gas charges. This exercise uses a mock registrar, a sample recovery panel and a 0.001 test ETH fee. The proposed third witness, divorce rule, dependents and succession process are still under design.</p><div id="addresses"></div></details></main>
-<footer><a href="./#vision">Read the vision</a><a href="./#song">Sing the hymn ♫</a></footer>
-<script defer src="house.js"></script></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Try building a house · Parishes</title>
+<meta name="description" content="Name a couple, form a House and try a payment that needs both spouses. A browser demo with test ETH. No wallet needed.">
+<link rel="canonical" href="https://parishes-households.feytuna1024.chatgpt.site/house">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#183b30">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Parishes">
+<meta property="og:url" content="https://parishes-households.feytuna1024.chatgpt.site/house">
+<meta property="og:title" content="Try building a house · Parishes">
+<meta property="og:description" content="Name a couple, form a House and try a payment that needs both spouses. A browser demo with test ETH. No wallet needed.">
+<meta property="og:image" content="https://parishes-households.feytuna1024.chatgpt.site/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A family walking towards a hillside parish at sunrise.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Try building a house · Parishes">
+<meta name="twitter:description" content="Name a couple, form a House and try a payment that needs both spouses. A browser demo with test ETH. No wallet needed.">
+<meta name="twitter:image" content="https://parishes-households.feytuna1024.chatgpt.site/preview.jpg">
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="house.css">
+<script defer src="house.js"></script>
+</head>
+<body>
+<div class="research"><div><strong>Research prototype</strong> · <span>Runs in your browser with test ETH</span> · <span>No contracts deployed</span> · <span>Not audited.</span></div></div>
+<header><a href="./">‹ Parishes</a><button id="reset">Start over</button></header>
+<main>
+<section class="place">
+<div class="join">
+<h1>Try building <br>a <em>house</em></h1>
+<p>Use fictional names. Name a Prince and a Princess to begin. Each starts with 1 test ETH. No wallet needed.</p>
+<fieldset disabled id="names">
+<form data-op="create" data-role="1"><label for="prince">Prince’s name</label><div class="row"><input id="prince" placeholder="Eli" required maxlength="24" autocomplete="off"><button>Generate Prince</button></div></form>
+<form data-op="create" data-role="2"><label for="princess">Princess’s name</label><div class="row"><input id="princess" placeholder="Ruth" required maxlength="24" autocomplete="off"><button>Generate Princess</button></div></form>
+<small>Parish fee · 0.001 test ETH per person</small>
+</fieldset>
+</div>
+<div id="village">
+<div class="hall"><div id="crowd"></div></div>
+<div class="caption"><span>Parish Hall</span><small id="count">Opening the doors…</small></div>
+<div id="homes"></div>
+</div>
+</section>
+<p role="status" id="notice"></p>
+<section id="invite"><h2>The Invitation</h2><p>A Prince offers his hand and a family name. The Princess pays 0.005 test ETH if she accepts.</p>
+<div id="proposal"></div></section>
+<section id="wallet" hidden></section>
+<section id="ledger"><div class="spread"><h2>Parish ledger</h2><span id="fees"></span></div><ol id="history" reversed></ol></section>
+<details><summary>How does this test work?</summary><p>You play all roles. Use fictional names. The village stays in this tab through reloads until you start over or close the tab. Other visitors have their own villages.</p>
+<p>A local Ethereum virtual machine runs the Parish and House contracts with a mock registrar and recovery panel. Registration fees are separate payments. Marriage mints a House record. Names, portraits and family names are displayed locally.</p>
+<p>Only test ETH moves. Gas is a fixed simulation charged to the approving parent. GRAIN and Harvest NFTs are mock assets with fixed prices, recorded in this page. No exchange, real signatures or live wallet is involved.</p><div id="contracts"></div></details>
+</main>
+<footer class="site-links"><a href="https://github.com/yehochanan1/Parish">GitHub repository</a><a href="https://github.com/yehochanan1/Parish/blob/main/docs/Protocol-v0.2.md">v0.2 specification</a><div class="contact"><span>Contact</span> <a href="https://app.ens.domains/john1.eth">john1.eth</a> <a href="https://x.com/retarded4you">X · @retarded4you</a> <a href="https://github.com/yehochanan1">GitHub · yehochanan1</a></div><a href="./#house">Parish life</a><a href="./#song">The hymn</a></footer>
+</body></html>
