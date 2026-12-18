@@ -35,7 +35,11 @@ contract Parish is ERC721 {
     }
 
     function invite(address who, uint8 r) external {
-        require(msg.sender == registrar && who != address(0) && role[who] == 0 && reserved[who] == 0 && (r == 1 || r == 2));
+        require(msg.sender == registrar, "registrar only");
+        require(who != address(0), "invalid invite");
+        require(role[who] == 0, "already invited");
+        require(reserved[who] == 0, "reserved key");
+        require((r == 1 || r == 2), "invalid role");
         role[who] = r;
         emit Invited(who, r);
     }
@@ -45,28 +49,33 @@ contract Parish is ERC721 {
     }
 
     function propose(address q, address[10] calldata panel) external {
-        require(_available(msg.sender, 1) && _available(q, 2));
+        require(_available(msg.sender, 1), "prince unavailable");
+        require(_available(q, 2), "princess unavailable");
         offer[++offers] = Offer(msg.sender, q, keccak256(abi.encode(panel)), block.timestamp + 7 days);
         emit Offered(offers, msg.sender, q, panel);
     }
 
     function revoke(uint256 id) external {
-        require(msg.sender == offer[id].k || msg.sender == offer[id].q);
+        require(msg.sender == offer[id].k || msg.sender == offer[id].q, "participants only");
         delete offer[id];
         emit Revoked(id);
     }
 
     function accept(uint256 id, address expectedKing, address[10] calldata panel) external payable {
         Offer memory o = offer[id];
-        require(o.q == msg.sender && o.k == expectedKing && block.timestamp < o.expiry);
-        require(_available(o.k, 1) && _available(o.q, 2));
-        require(msg.value == fee && o.panelHash == keccak256(abi.encode(panel)));
+        require(o.q == msg.sender, "wrong recipient");
+        require(o.k == expectedKing, "wrong prince");
+        require(block.timestamp < o.expiry, "offer expired");
+        require(_available(o.k, 1), "prince unavailable");
+        require(_available(o.q, 2), "princess unavailable");
+        require(msg.value == fee, "wrong fee");
+        require(o.panelHash == keccak256(abi.encode(panel)), "panel mismatch");
         delete offer[id];
         uint256 h = ++count;
         ++active;
         for (uint256 i = 8; i < 10; ++i) {
             address key = panel[i];
-            require(role[key] == 0 && reserved[key] == 0 && vaultId[key] == 0);
+            require(role[key] == 0 && reserved[key] == 0 && vaultId[key] == 0, "invalid reserve");
             reserved[key] = h;
         }
         House vault = new House(o.k, o.q, panel);
@@ -75,7 +84,7 @@ contract Parish is ERC721 {
         _mint(address(vault), h);
         if (fee != 0) {
             (bool ok,) = payable(address(treasury)).call{value:fee}("");
-            require(ok);
+            require(ok, "fee transfer failed");
         }
         emit Married(h, address(vault), id);
     }
@@ -87,12 +96,14 @@ contract Parish is ERC721 {
 
     function _check(address oldKey) private view returns (uint256 h) {
         h = vaultId[msg.sender];
-        require(h != 0 && member[oldKey] == h && !ended[h]);
+        require(h != 0, "unknown house");
+        require(member[oldKey] == h, "wrong house");
+        require(!ended[h], "house closed");
     }
 
     function change(address oldKey, address next) external {
         uint256 h = _check(oldKey);
-        require(reserved[next] == h && role[next] == 0 && next != address(0) && vaultId[next] == 0);
+        require(reserved[next] == h && role[next] == 0 && next != address(0) && vaultId[next] == 0, "reserve mismatch");
         delete reserved[next];
         role[next] = role[oldKey];
         retired[oldKey] = true;

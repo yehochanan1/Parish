@@ -1,11 +1,7 @@
-
-> parishes-core@0.1.0 test
-> node test.cjs
-
 Solidity 0.8.35+commit.47b9dedd.Emscripten.clang
-House 4604 runtime bytes
-Kings 1857 runtime bytes
-Parish 11778 runtime bytes
+House 5535 runtime bytes
+Kings 2394 runtime bytes
+Parish 13682 runtime bytes
 PASS membership, terms, atomic fee routing, replay rejection and locked record
 PASS open deposits, matched payment, failures, cancellation and expiry
 PASS King-only ballots, snapshot cutoff, quorum, self-payment, delay and isolation

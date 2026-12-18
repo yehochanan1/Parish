@@ -17,7 +17,11 @@ export async function start(){
   async function send(from,to,data,value=0n){
     const result=await vm.evm.runCall({caller:addr(from),to:to?addr(to):undefined,
       data:getBytes(data),gasLimit:15000000n,value})
-    if(result.execResult.exceptionError)throw Error(result.execResult.exceptionError.error)
+    if(result.execResult.exceptionError){
+      const data=result.execResult.returnValue
+      const reason=data.length>=4 ? abi.House.parseError(data)?.args[0] : null
+      throw Error(reason || result.execResult.exceptionError.error)
+    }
     return to?result.execResult.returnValue:result.createdAddress.toString()
   }
   const fee=parseEther('0.001')

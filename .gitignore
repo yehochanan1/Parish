@@ -5,3 +5,4 @@ node_modules/
 lab/compiled.json
 __pycache__/
 .DS_Store
+core/artifacts/

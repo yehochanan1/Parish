@@ -28,14 +28,14 @@ contract Kings is ReentrancyGuard {
     event Funded(address from, uint256 amount);
 
     constructor() {
-        require(block.chainid == 31337);
+        require(block.chainid == 31337, "local only");
         parish = IElectorate(msg.sender);
     }
     receive() external payable { emit Funded(msg.sender, msg.value); }
 
     function propose(address payable to, uint256 amount) external {
-        require(parish.voter(msg.sender) != 0);
-        require(to != address(0) && to != address(this) && amount != 0);
+        require(parish.voter(msg.sender) != 0, "king only");
+        require(to != address(0) && to != address(this) && amount != 0, "invalid motion");
         uint256 required = parish.active() / 2 + 1;
         motions[++count] = Motion(to, amount, parish.count(), required, block.timestamp + 7 days, 0, false);
         emit Proposed(count, msg.sender, to, amount, required);
@@ -44,7 +44,10 @@ contract Kings is ReentrancyGuard {
     function yes(uint256 id) external {
         Motion storage m = motions[id];
         uint256 h = parish.voter(msg.sender);
-        require(block.timestamp < m.closes && h != 0 && h <= m.lastHouse && !voted[id][h]);
+        require(block.timestamp < m.closes, "vote closed");
+        require(h != 0, "king only");
+        require(h <= m.lastHouse, "outside snapshot");
+        require(!voted[id][h], "already voted");
         voted[id][h] = true;
         ++m.votes;
         emit Yes(id, h);
@@ -52,11 +55,14 @@ contract Kings is ReentrancyGuard {
 
     function execute(uint256 id) external nonReentrant {
         Motion storage m = motions[id];
-        require(m.required != 0 && !m.spent && m.votes >= m.required);
-        require(block.timestamp >= m.closes + 2 days && block.timestamp < m.closes + 16 days);
+        require(m.required != 0, "unknown motion");
+        require(!m.spent, "already paid");
+        require(m.votes >= m.required, "missing majority");
+        require(block.timestamp >= m.closes + 2 days, "too early");
+        require(block.timestamp < m.closes + 16 days, "motion expired");
         m.spent = true;
         emit Paid(id);
         (bool ok,) = m.to.call{value:m.amount}("");
-        require(ok);
+        require(ok, "transfer failed");
     }
 }
