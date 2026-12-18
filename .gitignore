@@ -1,0 +1,7 @@
+node_modules/
+.env*
+*.pem
+*.key
+lab/compiled.json
+__pycache__/
+.DS_Store

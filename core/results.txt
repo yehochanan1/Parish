@@ -1,0 +1,16 @@
+
+> parishes-core@0.1.0 test
+> node test.cjs
+
+Solidity 0.8.35+commit.47b9dedd.Emscripten.clang
+House 4604 runtime bytes
+Kings 1857 runtime bytes
+Parish 11778 runtime bytes
+PASS membership, terms, atomic fee routing, replay rejection and locked record
+PASS open deposits, matched payment, failures, cancellation and expiry
+PASS King-only ballots, snapshot cutoff, quorum, self-payment, delay and isolation
+PASS guardian quorum, veto, delay, replacement consent, signer revocation and vote continuity
+PASS death quorum, review window, lapse, both survivor roles and ballot termination
+Expected reverts verified: 50
+PASS 32 seeded household actions, balance conservation and parish isolation
+Total expected reverts verified: 62

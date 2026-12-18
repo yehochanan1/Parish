@@ -1,0 +1,162 @@
+Solidity 0.8.35+commit.47b9dedd.Emscripten.clang
+House 5147 runtime bytes
+Kings 1857 runtime bytes
+Parish 6583 runtime bytes
+0xc90b20f6 Parish accept
+0x8f050612 Parish change
+0x49a26b9d Parish invite
+0xeb271288 Parish propose
+0x7326f8e3 Parish reportDeath
+0x20c5429b Parish revoke
+0xb88d4fde Parish safeTransferFrom
+0x42842e0e Parish safeTransferFrom
+0x23b872dd Parish transferFrom
+0x40e58ee5 House cancel
+0xd0a08d6e House confirm
+0x48f1ff5d House file
+0xd353a1cb House finish
+0x3181b3a7 House initialize
+0xc8c01a55 House request
+0x56c9493f House support
+0x1d28dec7 House veto
+0x7a343c97 House withdrawAsSurvivor
+0xfe0d94c1 Kings execute
+0x589de5df Kings propose
+0x837cef1e Kings yes
+Parish 3183992
+0x49a26b9d 48276
+0x49a26b9d 48286
+0x49a26b9d 48276
+0x49a26b9d 48298
+0x49a26b9d 48276
+0x49a26b9d 48298
+0xeb271288 158726
+0x20c5429b 34366
+0xeb271288 141626
+0xeb271288 141626
+0xeb271288 141626
+0xc90b20f6 647833
+0xeb271288 141638
+0xc90b20f6 613633
+PASS membership, terms, atomic fee routing, replay rejection and locked record
+0x 25131
+0xc8c01a55 146933
+0xd0a08d6e 71857
+Reject 65747
+0xc8c01a55 131972
+0x40e58ee5 41575
+0xc8c01a55 131972
+PASS open deposits, matched payment, failures, cancellation and expiry
+0x589de5df 177449
+0x837cef1e 82213
+0xeb271288 141638
+0xc90b20f6 613633
+0x837cef1e 65113
+0xfe0d94c1 67394
+0x589de5df 160349
+0x837cef1e 82213
+PASS King-only ballots, snapshot cutoff, quorum, self-payment, delay and isolation
+0x48f1ff5d 151173
+0x56c9493f 81371
+0x56c9493f 64271
+0x56c9493f 88738
+0x1d28dec7 47860
+0x48f1ff5d 134085
+0x56c9493f 81371
+0x56c9493f 64271
+0x56c9493f 88738
+0xc8c01a55 131972
+0x589de5df 160349
+0x837cef1e 82213
+0xd353a1cb 151737
+PASS guardian quorum, veto, delay, replacement consent, signer revocation and vote continuity
+0x48f1ff5d 111702
+0x56c9493f 81371
+0x56c9493f 64271
+0x56c9493f 64363
+0x56c9493f 64751
+0x56c9493f 89158
+0xd353a1cb 124645
+0x7a343c97 37406
+0x48f1ff5d 128830
+0x56c9493f 81371
+0x56c9493f 64271
+0x56c9493f 64363
+0x56c9493f 64751
+0x56c9493f 89158
+0x48f1ff5d 53630
+0x56c9493f 81371
+0x56c9493f 64271
+0x56c9493f 64363
+0x56c9493f 64751
+0x56c9493f 89158
+0xd353a1cb 163756
+PASS death quorum, review window, lapse, both survivor roles and ballot termination
+Expected reverts verified: 50
+0x 25131
+0xc8c01a55 146945
+0xd0a08d6e 71867
+0xc8c01a55 129845
+0xd0a08d6e 58187
+0xc8c01a55 129833
+0xd0a08d6e 58177
+0xc8c01a55 129845
+0xd0a08d6e 58187
+0xc8c01a55 129845
+0xd0a08d6e 58187
+0xc8c01a55 129845
+0x40e58ee5 43286
+0xc8c01a55 129845
+0xd0a08d6e 58187
+0xc8c01a55 129833
+0x40e58ee5 43286
+0xc8c01a55 129833
+0xd0a08d6e 58177
+0xc8c01a55 129845
+0xd0a08d6e 58187
+0xc8c01a55 129845
+0x40e58ee5 43286
+0xc8c01a55 129845
+0x40e58ee5 43286
+0xc8c01a55 129833
+0x40e58ee5 43286
+0xc8c01a55 129833
+0xd0a08d6e 58177
+0xc8c01a55 129845
+0x40e58ee5 43286
+0xc8c01a55 129833
+0x40e58ee5 43286
+0xc8c01a55 129845
+0xd0a08d6e 58187
+0xc8c01a55 129845
+0xd0a08d6e 58187
+0xc8c01a55 129833
+0xd0a08d6e 58177
+0xc8c01a55 129845
+0x40e58ee5 43286
+0xc8c01a55 129845
+0xd0a08d6e 58187
+0xc8c01a55 129833
+0xd0a08d6e 58177
+0xc8c01a55 129845
+0x40e58ee5 43286
+0xc8c01a55 129845
+0xd0a08d6e 58187
+0xc8c01a55 129845
+0xd0a08d6e 58187
+0xc8c01a55 129833
+0xd0a08d6e 58177
+0xc8c01a55 129833
+0x40e58ee5 43286
+0xc8c01a55 129845
+0x40e58ee5 43286
+0xc8c01a55 129845
+0x40e58ee5 43286
+0xc8c01a55 129845
+0xd0a08d6e 58187
+0xc8c01a55 129833
+0xd0a08d6e 58177
+0xc8c01a55 129845
+0xd0a08d6e 58187
+PASS 32 seeded household actions, balance conservation and parish isolation
+Total expected reverts verified: 62
