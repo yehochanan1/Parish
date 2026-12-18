@@ -2,7 +2,7 @@
 
 **The picture is the family.**
 
-[Visit Parishes](https://parishes-households.feytuna1024.chatgpt.site) · [Try a House](https://parishes-households.feytuna1024.chatgpt.site/house.html) · [v0.2 specification](docs/Protocol-v0.2.md) · [Constitutional draft](docs/Constitution.md) · [Open design questions](docs/Decisions.md) · [Original diagrams](docs/Parishes-Rulebook-Map.pdf)
+[Visit Parishes](https://parishes-households.feytuna1024.chatgpt.site) · [Try the demo (test ETH)](https://parishes-households.feytuna1024.chatgpt.site/house.html) · [v0.2 specification](docs/Protocol-v0.2.md) · [Constitutional draft](docs/Constitution.md) · [Open design questions](docs/Decisions.md) · [Original diagrams](docs/Parishes-Rulebook-Map.pdf)
 
 Parishes explores how a husband and wife could record a covenant before our Heavenly Father, keep a shared treasury and serve their neighbours through one council on Ethereum. The proposed marriage NFT has no picture attached. The family creates that picture over a lifetime.
 
@@ -16,7 +16,7 @@ Parishes explores how a husband and wife could record a covenant before our Heav
 
 ## Try a wedding
 
-Open [Try a House](https://parishes-households.feytuna1024.chatgpt.site/house.html). Play both spouses, make a deposit, then approve or cancel a gift to a neighbour. The page runs the compiled contracts locally in your browser. It uses fictional accounts and test ETH. No wallet is needed. Reloading resets the exercise.
+Open [Try the demo (test ETH)](https://parishes-households.feytuna1024.chatgpt.site/house.html). Play both spouses, make a deposit, then approve or cancel a gift to a neighbour. The page runs the compiled contracts locally in your browser. It uses fictional accounts and test ETH. No wallet is needed. The village survives reloads in this tab. Choose Start over to clear it.
 
 ## What works today
 

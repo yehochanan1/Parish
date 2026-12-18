@@ -1,36 +1,51 @@
-// Minimal DOM fixture exercises the published bundle without connecting a wallet.
+// Exercise the shipped browser bundle with a minimal DOM, no provider or keys.
 import assert from 'node:assert/strict'
-const ids={}
-class Element {
- children=[]
- set id(name){ids[name]=this}
- append(...els){this.children.push(...els)}
- prepend(el){this.children.unshift(el)}
- replaceChildren(){this.children=[]}
-}
-globalThis.document={createElement:()=>new Element(),getElementById:id=>ids[id]??=new Element(),querySelectorAll:()=>[]}
+const handlers={}, elements={}
+const el=id=>elements[id]??={id,value:'',innerHTML:'',textContent:'',className:'',
+  scrollIntoView(){},scrollTo(){},contains(child){return child.parent===this},
+  append(child){child.parent=this}}
+globalThis.document={getElementById:el,addEventListener:(key,fn)=>handlers[key]=fn}
+globalThis.sessionStorage={getItem:()=>null,setItem(){}}
 await import('../site/house.js')
-for(let i=0;i<150 && !ids.controls;i++)await new Promise(resolve=>setTimeout(resolve,20))
-async function click(label){
- const b=ids.controls.children.at(-1).children.find(el=>el.textContent===label)
- assert(b,label)
- await b.onclick()
+async function wait(check){
+ for(let n=0;n<250;n++){
+  if(check())return
+  await new Promise(resolve=>setTimeout(resolve,20))
+ }
+ assert.fail('Missing expected state. '+el('notice').textContent)
 }
-await click('Propose as Eli')
-await click('Accept as Ruth')
-assert.equal(ids.fees.textContent,'0.001')
-await click('Deposit test ETH')
-assert.equal(ids.house.textContent,'1')
-ids.amount.value='2'
-await click('Request as Eli')
-assert.match(ids.status.textContent,/exceeds/)
-ids.amount.value='0.2'
-await click('Request as Eli')
-await click('Cancel gift')
-assert.equal(ids.house.textContent,'1')
-await click('Make a gift')
-await click('Request as Eli')
-await click('Approve as Ruth')
-assert.equal(ids.house.textContent,'0.75')
-assert.equal(ids.given.textContent,'0.25')
-console.log('PASS page bundle and ledger')
+await wait(()=>el('names').disabled===false)
+const submit=(op,role,value)=>handlers.submit({preventDefault(){},target:{
+ dataset:{op,role},querySelector:()=>({value}),reset(){}}})
+const click=action=>handlers.click({target:{closest:()=>({dataset:{action}})}})
+async function marry(role1,role2,family,id){
+ submit('create',1,role1)
+ await wait(()=>el('crowd').innerHTML.includes(role1))
+ submit('create',2,role2)
+ await wait(()=>el('crowd').innerHTML.includes(role2))
+ el('suitor').value=id
+ el('bride').value=id+1
+ el('surname').value=family
+ submit('propose')
+ await wait(()=>el('proposal').innerHTML.includes('Accept · 0.005 ETH'))
+ click('accept')
+ await wait(()=>el('homes').innerHTML.includes('House '+family))
+}
+await marry('Eli','Ruth','Olive',1)
+await marry('Adam','Eve','Cedar',3)
+assert.match(el('fees').textContent,/0\.014 test ETH/)
+el('deposit').value='0.25'
+submit('deposit')
+await wait(()=>el('wallet').innerHTML.includes('0.25 ETH'))
+el('target').value='1'
+el('value').value='0.05'
+submit('request')
+await wait(()=>el('wallet').innerHTML.includes('Switch to King Adam'))
+assert.doesNotMatch(el('wallet').innerHTML,/Approve & pay gas/)
+click('switch')
+assert.match(el('wallet').innerHTML,/Approve & pay gas/)
+click('approve')
+await wait(()=>el('homes').innerHTML.includes('0.05 ETH'))
+assert.match(el('wallet').innerHTML,/0\.2 ETH/)
+assert.equal(el('notice').parent,el('wallet'))
+console.log('PASS village, fees, treasury, role switch, approval and inline feedback')
