@@ -2,7 +2,7 @@
 
 **The picture is the family.**
 
-[Visit Parishes](https://parishes-households.feytuna1024.chatgpt.site) · [Try a House](https://parishes-households.feytuna1024.chatgpt.site/house.html) · [Constitutional draft](docs/Constitution.md) · [Open design questions](docs/Decisions.md) · [Original diagrams](docs/Parishes-Rulebook-Map.pdf)
+[Visit Parishes](https://parishes-households.feytuna1024.chatgpt.site) · [Try a House](https://parishes-households.feytuna1024.chatgpt.site/house.html) · [v0.2 specification](docs/Protocol-v0.2.md) · [Constitutional draft](docs/Constitution.md) · [Open design questions](docs/Decisions.md) · [Original diagrams](docs/Parishes-Rulebook-Map.pdf)
 
 Parishes explores how a husband and wife could record a covenant before our Heavenly Father, keep a shared treasury and serve their neighbours through one council on Ethereum. The proposed marriage NFT has no picture attached. The family creates that picture over a lifetime.
 
@@ -28,7 +28,7 @@ The [current draft](docs/Constitution.md) describes the intended rules. In parti
 
 | Resource | Contents |
 | --- | --- |
-| [Contracts and tests](core/) | Original v0.1, pinned dependencies, local test runner and checksums |
+| [Contracts and tests](core/) | v0.1 logic, pinned dependencies, local test runner and checksums |
 | [Architecture and audit brief](core/Parishes-Architecture.md) | Trust assumptions, emergency procedures and review scope |
 | [Benchmarks](docs/Benchmarks.md) | Deployment costs and the experimental minimal proxy comparison |
 | [Website](site/) | Illustrated landing page and sing-along hymn |

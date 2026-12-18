@@ -41,7 +41,7 @@ contract House is ReentrancyGuard {
     event Received(address indexed from, uint256 amount);
 
     constructor(address k, address q, address[10] memory members) {
-        require(block.chainid == 31337 && k != q && k != address(0) && q != address(0));
+        require(block.chainid == 31337 && k != q && k != address(0) && q != address(0), "invalid house");
         registry = IRegistry(msg.sender);
         king = k;
         queen = q;
@@ -62,24 +62,28 @@ contract House is ReentrancyGuard {
     }
 
     function request(address payable to, uint256 amount) external couple returns (uint256 id) {
-        require(to != address(0) && to != address(this) && amount > 0);
+        require(to != address(0) && to != address(this) && amount > 0, "invalid payment");
         id = ++paymentId;
         payments[id] = Payment(msg.sender, to, amount, block.timestamp + 7 days, epoch);
         emit Requested(id, msg.sender, to, amount, epoch);
     }
 
     function cancel(uint256 id) external couple {
-        require(payments[id].proposer != address(0));
+        require(payments[id].proposer != address(0), "payment missing");
         delete payments[id];
         emit Cancelled(id);
     }
 
     function confirm(uint256 id, address payable expected, uint256 amount) external couple nonReentrant {
         Payment memory p = payments[id];
-        require(p.proposer != msg.sender && p.generation == epoch && block.timestamp < p.until);
-        require(p.to == expected && amount == p.amount);
+        require(p.proposer != address(0), "payment missing");
+        require(p.proposer != msg.sender, "self approval");
+        require(p.generation == epoch, "stale payment");
+        require(block.timestamp < p.until, "payment expired");
+        require(p.to == expected, "recipient mismatch");
+        require(amount == p.amount, "amount mismatch");
         delete payments[id];
-        _pay(id, expected, amount);
+        _pay(id, p.to, p.amount);
     }
 
     function _pay(uint256 id, address payable to, uint256 amount) private {
@@ -90,7 +94,8 @@ contract House is ReentrancyGuard {
 
     /// @dev The other spouse starts a claim. No payout or voting change at filing.
     function file(address next, bytes32 referenceId) external couple {
-        require(block.timestamp >= claim.expiry && referenceId != 0);
+        require(block.timestamp >= claim.expiry, "claim pending");
+        require(referenceId != 0, "missing reference");
         address subject = msg.sender == king ? queen : king;
         require(next == address(0) || next == backup[subject], "unapproved key");
         claim = Claim(subject, next, referenceId, block.timestamp + 90 days, 0, 0, 0);
@@ -104,11 +109,12 @@ contract House is ReentrancyGuard {
 
     function support(uint256 id) external current(id) {
         Claim storage c = claim;
-        require(!endorsed[id][msg.sender] && c.ready == 0);
+        require(!endorsed[id][msg.sender], "duplicate endorsement");
+        require(c.ready == 0, "notice active");
         endorsed[id][msg.sender] = true;
         if (panel[msg.sender] == 1) ++c.guardians;
         else {
-            require(c.replacement == address(0) && panel[msg.sender] == 2);
+            require(c.replacement == address(0) && panel[msg.sender] == 2, "reviewer not eligible");
             ++c.reviewers;
         }
         emit Supported(id, msg.sender);
@@ -122,19 +128,20 @@ contract House is ReentrancyGuard {
 
     /// @dev A veto cancels this attempt. No automatic override for disputed cases.
     function veto(uint256 id) external current(id) {
-        require(msg.sender == king || msg.sender == queen || endorsed[id][msg.sender]);
+        require(msg.sender == king || msg.sender == queen || endorsed[id][msg.sender], "cannot veto");
         delete claim;
         emit Closed(id, false);
     }
 
     function finish(uint256 id) external current(id) nonReentrant {
         Claim memory c = claim;
-        require(c.ready != 0 && block.timestamp >= c.ready);
+        require(c.ready != 0, "missing quorum");
+        require(block.timestamp >= c.ready, "notice pending");
         delete claim;
         ++epoch; // invalidate every unexecuted payment
         if (c.replacement == address(0)) {
             address remaining = c.subject == king ? queen : king;
-            require(msg.sender == remaining);
+            require(msg.sender == remaining, "survivor only");
             survivor = remaining;
             registry.reportDeath(c.subject);
         } else {
@@ -149,7 +156,8 @@ contract House is ReentrancyGuard {
 
     /// @notice Illustrative policy only. Does not determine lawful ownership.
     function withdrawAsSurvivor(uint256 amount) external nonReentrant {
-        require(msg.sender == survivor && amount > 0);
-        _pay(0, payable(msg.sender), amount);
+        require(msg.sender == survivor, "survivor only");
+        require(amount > 0, "empty withdrawal");
+        _pay(0, payable(survivor), amount);
     }
 }
